@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>tux@rocket:~$ // NFC Node</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-mode="dev">
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <main class="container">
+      <!-- ACTO I: TERMINAL DE DESBLOQUEO -->
+      <section id="terminal-view" class="terminal-window">
+        <header class="terminal-header">
+          <div class="window-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">ttyNFC0 — tux@rocket</span>
+          <span class="badge-nfc">137B OK</span>
+        </header>
+
+        <div class="terminal-body">
+          <pre class="ascii-art" aria-hidden="true">
+   .--.      /\_/\
+  |o_o |    ( o.o )
+  |:_/ |     > ^ <
+ //   \ \   [TUX::ROCKET]
+(|     | )</pre>
+
+          <div id="boot-log" class="boot-log"></div>
+
+          <form id="cmd-form" class="cmd-line" autocomplete="off">
+            <label for="cmd-input" class="prompt">guest@tux:~$</label>
+            <input
+              id="cmd-input"
+              type="text"
+              placeholder="escribe o toca un comando..."
+              spellcheck="false"
+              autocapitalize="none"
+            />
+          </form>
+
+          <div class="quick-commands" aria-label="Comandos rápidos">
+            <button type="button" class="chip-btn" data-cmd="sudo unlock --tux">
+              sudo unlock --tux
+            </button>
+            <button type="button" class="chip-btn" data-cmd="mood --austintv">
+              mood --austintv
+            </button>
+            <button type="button" class="chip-btn" data-cmd="whoami">
+              whoami
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTO II: TARJETA CAMALEÓNICA -->
+      <section id="card-view" class="bento-wrapper hidden">
+        <header class="card-topbar">
+          <button id="btn-back-term" class="ghost-btn" title="Volver a terminal">
+            &lt;_ tty
+          </button>
+          <span id="mode-indicator" class="mode-pill">MODE // DEV_DAY</span>
+          <button id="btn-cycle-mode" class="ghost-btn" title="Cambiar vibe manualmente">
+            ↻ vibe
+          </button>
+        </header>
+
+        <div class="bento-grid">
+          <!-- PERFIL PRINCIPAL -->
+          <article class="bento-card hero-card span-2">
+            <div class="hero-top">
+              <div class="hero-identity">
+                <p class="pixel-tag" id="hero-tag">SYS.IDENTITY // CDMX</p>
+                <h1 class="hero-name">Iván <span class="accent">"Rocket"</span></h1>
+                <p class="hero-subtitle" id="hero-subtitle">
+                  Backend &amp; Data Dev • Linux Enthusiast
+                </p>
+              </div>
+
+              <!-- ACCESO DIRECTO VISUAL A PLAYLIST EN SPOTIFY -->
+              <a
+                id="btn-spotify-badge"
+                href="https://open.spotify.com/playlist/2dFC5RvWvmsRPHdv4iaw8t?si=KooBOIRrQe-_70oL9vllyw"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="audio-box"
+                aria-label="Abrir playlist de Austin TV en Spotify"
+              >
+                <div class="eq-bars playing" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="eq-label">AUSTIN TV ↗</span>
+              </a>
+            </div>
+
+            <p class="hero-bio" id="hero-bio">
+              Construyendo APIs robustas, arquitecturas en la nube y soluciones reales entre código, terminales y café.
+            </p>
+          </article>
+
+          <!-- BLOQUE DINÁMICO SEGÚN HORARIO -->
+          <article class="bento-card dynamic-card span-2" id="dynamic-panel">
+            <div class="panel-header">
+              <span class="panel-kicker" id="panel-kicker">ACTIVE_MODULE // ENGINEERING</span>
+              <span class="clock-readout" id="live-clock">00:00</span>
+            </div>
+            <h2 class="panel-title" id="panel-title">Backend, Cloud &amp; Systems</h2>
+            <p class="panel-desc" id="panel-desc">
+              Desarrollo enfocado en rendimiento, datos limpios y despliegue en entornos Linux.
+            </p>
+            <div class="cartridges" id="panel-badges"></div>
+          </article>
+
+          <!-- ENLACE 1: GITHUB PERFIL -->
+          <a
+            id="link-github"
+            href="https://github.com/RocketDev-TV"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bento-card link-card"
+          >
+            <span class="link-kicker">CODE // PROFILE</span>
+            <strong class="link-title">GitHub</strong>
+            <span class="link-handle">@RocketDev-TV ↗</span>
+          </a>
+
+          <!-- ENLACE 2: PORTAFOLIO / PLAYLIST (CAMBIA SEGÚN MODO) -->
+          <a
+            id="link-primary"
+            href="https://rocket-dev-portfolio.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bento-card link-card"
+          >
+            <span class="link-kicker" id="primary-kicker">WEB // DEPLOY</span>
+            <strong class="link-title" id="primary-title">Portafolio</strong>
+            <span class="link-handle" id="primary-handle">rocket-dev ↗</span>
+          </a>
+
+          <!-- ENLACE 3: INSTAGRAM -->
+          <a
+            id="link-social"
+            href="https://www.instagram.com/rocketdev.tv/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bento-card link-card"
+          >
+            <span class="link-kicker">SOCIAL // PING</span>
+            <strong class="link-title" id="social-title">Instagram</strong>
+            <span class="link-handle" id="social-handle">@rocketdev.tv ↗</span>
+          </a>
+
+          <!-- ENLACE 4: PLAYLIST AUSTIN TV -->
+          <a
+            id="link-music"
+            href="https://open.spotify.com/playlist/2dFC5RvWvmsRPHdv4iaw8t?si=KooBOIRrQe-_70oL9vllyw"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bento-card link-card"
+          >
+            <span class="link-kicker">SOUND // POST-ROCK</span>
+            <strong class="link-title">Austin TV</strong>
+            <span class="link-handle">Spotify Playlist ↗</span>
+          </a>
+        </div>
+
+        <footer class="card-footer">
+          <a
+            id="btn-repo"
+            href="https://github.com/RocketDev-TV/tux-NFC"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-repo-btn"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>Source Repo // tux-NFC ↗</span>
+          </a>
+          <span class="footer-meta">[TUX-NFC v1.2] • Scanned via NDEF Tag</span>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
